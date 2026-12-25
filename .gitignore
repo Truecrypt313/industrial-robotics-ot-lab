@@ -1,0 +1,7 @@
+**/build/
+__pycache__/
+.venv/
+.env
+*.pem
+*.key
+*.log
