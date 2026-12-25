@@ -1,9 +1,9 @@
 PROGRAM main
   VAR
     LocalVar : DINT;
-    StartButton : BOOL := FALSE;
-    PackageSensor : BOOL := FALSE;
-    ConveyMotor : BOOL := FALSE;
+    StartButton : BOOL AT %QX0.0 := FALSE;
+    PackageSensor : BOOL AT %QX0.1 := FALSE;
+    ConveyMotor : BOOL AT %QX0.2 := FALSE;
   END_VAR
 
 ConveyMotor := StartButton AND NOT PackageSensor;

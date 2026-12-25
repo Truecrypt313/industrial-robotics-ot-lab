@@ -6,7 +6,7 @@ robotics system integration and OT cybersecurity.
 ## Project Roadmap
 
 - [x] Phase 1 - PLC Programming
-- [ ] Phase 2 - Modbus TCP Communication
+- [x] Phase 2 - Modbus TCP Communication
 - [ ] Phase 3 - Robotics System Integration
 - [ ] Phase 4 - OT Cybersecurity
 
@@ -68,3 +68,47 @@ connect to 127.0.0.1, build, upload and start the PLC.
 
 This project is intended for educational purposes in an
 isolated virtual laboratory, not for production machinery.
+
+## Phase 2 - Modbus TCP Communication
+
+### Configuration
+
+- Modbus TCP Server: OpenPLC Runtime v4
+- TCP Port: 502
+- Unit ID: 1
+- Modbus Client: mbpoll
+- Network Analysis: Wireshark
+
+### Address Mapping
+
+| Variable | IEC Address | Coil Address |
+|---|---|---|
+| StartButton | %QX0.0 | 0 |
+| PackageSensor | %QX0.1 | 1 |
+| ConveyMotor | %QX0.2 | 2 |
+
+### Validated Results
+
+- Successful TCP connection
+- Remote reading and writing of coils
+- Automatic conveyor motor activation and deactivation
+- Packet analysis using Wireshark
+- Function Code 0x01: Read Coils
+- Function Code 0x05: Write Single Coil
+- Observed read response time: approximately 0.327 ms
+
+### Security Findings
+
+Classic Modbus TCP exposes process data and control
+commands without protocol-level encryption or authentication.
+
+The laboratory uses simulated inputs mapped to writable
+output coils for educational purposes.
+
+## System Architecture (Planned)
+
+![Robot Cell](docs/images/robot-cell.svg)
+
+## Visual Documentation
+
+[View screenshots and technical analysis](docs/visual-evidence.md)
