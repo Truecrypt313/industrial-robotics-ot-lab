@@ -1,0 +1,7 @@
+ Program
+   Variables Setup
+   Robot Program
+     MoveJ
+       Startposition
+       Aufnahmeposi
+       Ablageposi

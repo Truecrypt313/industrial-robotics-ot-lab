@@ -3,12 +3,14 @@
 A hands-on learning project focused on industrial automation,
 robotics system integration and OT cybersecurity.
 
-## Project Roadmap
+**Status: Closed — 26 December 2026 (simulation and learning portfolio).**
 
-- [x] Phase 1 - PLC Programming
-- [x] Phase 2 - Modbus TCP Communication
-- [ ] Phase 3 - Robotics System Integration
-- [ ] Phase 4 - OT Cybersecurity
+| Workstream | Result |
+|---|---|
+| PLC programming | Completed: conveyor logic and live debugging |
+| Modbus TCP | Completed: coil read/write and Wireshark analysis |
+| Industrial robotics | Completed at simulator level: ROS 2 motion and PolyScope programming |
+| OT security | Basic protocol observations; dedicated security exercise not performed |
 
 ## Phase 1 - Conveyor Control
 
@@ -105,7 +107,21 @@ commands without protocol-level encryption or authentication.
 The laboratory uses simulated inputs mapped to writable
 output coils for educational purposes.
 
-## System Architecture (Planned)
+## Phase 3 - Industrial Robot Programming
+
+![UR5e running a taught waypoint sequence in PolyScope](docs/images/ursim-pick-place.webp)
+
+- **ROS 2 Jazzy / Gazebo Harmonic / RViz2 / MoveIt 2:** inspected joint states, sent a successful joint trajectory and tested interactive motion planning.
+- **Universal Robots URSim / PolyScope 5.26.3:** commissioned a simulated UR5e, jogged joints and TCP, and taught a three-waypoint MoveJ sequence (start, pickup and placement).
+- **Digital I/O:** tested a wait condition on simulated digital input 0; the operator manually changed the input and confirmed the robot responded.
+
+[Saved URSim waypoint program](robotics/ursim/) · [ROS 2 launch configuration](robotics/launch/)
+
+## Project Conclusion
+
+The PLC, network communication and robot motion were tested individually. The robot's digital input test was manual; direct PLC-to-robot communication, physical gripping, camera inspection and a complete automated sorting cell were not implemented. Classic Modbus security limitations were identified, but no dedicated OT security assessment was performed. The project is intentionally closed at this scope.
+
+## System Architecture (Concept Only)
 
 ![Robot Cell](docs/images/robot-cell.svg)
 
